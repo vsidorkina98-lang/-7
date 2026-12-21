@@ -1,0 +1,62 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 15px;
+  
+}
+
+header, nav, section, article, aside, footer {
+  background-color: #3a3a3a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  padding: 10px;
+}
+
+
+main {
+  flex: 1 1 0;
+  display: flex;
+  gap: 15px;
+}
+
+nav {
+  flex: 1 1 0;
+}
+
+section {
+  flex: 2.5;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+}
+
+aside {
+  flex: 1 1 0;
+}
+
+section > header,
+section > footer {
+  background-color: #555555;
+  width: 100%;
+  height: 50px;
+}
+
+section > article {
+  background-color: #555555;
+  width: 100%;
+  flex: 1 1 0;
+}

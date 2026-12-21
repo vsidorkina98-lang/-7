@@ -1,0 +1,279 @@
+
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #2b2b2b;
+  position: relative;
+}
+
+/* Оранжевая фигура на фоне */
+.bg-shape {
+  position: absolute;
+  top: -500px;
+  right: -280px;
+  width: 100%;
+  height: 120%;
+  background-color: #EC833E;
+  border-radius: 80%;
+}
+
+/* Шапка сайта */
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 60px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #2b2b2b;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.navlist {
+  display: flex;
+  list-style: none;
+  gap: 45px;
+}
+
+.navlink {
+  text-decoration: none;
+  color: #2b2b2b;
+  font-size: 16px;
+}
+
+.navlink:hover {
+  opacity: 0.7;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2b2b2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Бургер скрыт на десктопе */
+.burger {
+  display: none;
+  gap: 5px;
+  background: none;
+  border: none;
+}
+
+/* Основной контент */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px 60px;
+  gap: 40px;
+}
+
+/* Текстовый блок слева */
+.herocontent {
+  display: flex;
+  flex-basis: 420px;
+  margin-top: 80px;
+}
+
+.herotitle {
+  color: #EC833E;
+  font-size: 48px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.herodesc {
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.btn {
+  background-color: #EC833E;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 16px 52px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #d56820;
+  transform: translateY(-2px);
+}
+
+.wheel {
+  position: relative;
+  width: 540px;
+  height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Пунктирное кольцо */
+.wheelring {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border: 2px dashed rgba(39, 36, 35, 0.758);
+  border-radius: 90%;
+}
+
+/* Центральная тарелка */
+.plate-main {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  padding: 14px;
+  box-shadow: 0 10px 20px #cdc6c1;
+}
+
+.plate-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Маленькие тарелки на орбите */
+.orbit {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  padding: 6px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+.orbit img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Позиционирование 8 тарелок по кругу (радиус ~215px) */
+.orbit--1 { transform: rotate(0deg) translate(260px) rotate(0deg); }
+.orbit--2 { transform: rotate(45deg) translate(260px) rotate(-45deg); }
+.orbit--3 { transform: rotate(90deg) translate(260px) rotate(-90deg); }
+.orbit--4 { transform: rotate(135deg) translate(260px) rotate(-135deg); }
+.orbit--5 { transform: rotate(180deg) translate(260px) rotate(-180deg); }
+.orbit--6 { transform: rotate(225deg) translate(260px) rotate(-225deg); }
+.orbit--7 { transform: rotate(270deg) translate(260px) rotate(-270deg); }
+.orbit--8 { transform: rotate(315deg) translate(260px) rotate(-315deg); }
+@media (max-width: 1100px) {
+  .header {
+    padding: 20px 30px;
+  }
+
+  .hero {
+    padding: 20px 30px 40px;
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .herocontent {
+    margin-top: 0;
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  /* Скрываем горизонтальное меню и показываем бургер как на мобильном макете */
+  
+  .account-btn {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .bg-shape {
+    width: 90vw;
+    height: 90vw;
+    top: -10vw;
+    right: -25vw;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 20px 20px;
+  }
+
+  .hero {
+    padding: 10px 20px 40px;
+    gap: 20px;
+  }
+
+  /* Уменьшаем колесо под экран телефона */
+  .wheel {
+    width: 320px;
+    height: 320px;
+    margin: 0 auto;
+  }
+
+  .wheelring {
+    width: 255px;
+    height: 255px;
+  }
+
+  .plate-main {
+    width: 150px;
+    height: 150px;
+    padding: 8px;
+  }
+
+  .orbit {
+    width: 54px;
+    height: 54px;
+    padding: 4px;
+  }
+
+  .orbit--1 { transform: rotate(0deg) translate(128px) rotate(0deg); }
+  .orbit--2 { transform: rotate(45deg) translate(128px) rotate(-45deg); }
+  .orbit--3 { transform: rotate(90deg) translate(128px) rotate(-90deg); }
+  .orbit--4 { transform: rotate(135deg) translate(128px) rotate(-135deg); }
+  .orbit--5 { transform: rotate(180deg) translate(128px) rotate(-180deg); }
+  .orbit--6 { transform: rotate(225deg) translate(128px) rotate(-225deg); }
+  .orbit--7 { transform: rotate(270deg) translate(128px) rotate(-270deg); }
+  .orbit--8 { transform: rotate(315deg) translate(128px) rotate(-315deg); }
+
+  .herotitle {
+    font-size: 34px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
