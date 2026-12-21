@@ -15,7 +15,7 @@ body {
   position: relative;
 }
 
-/* Оранжевая фигура на фоне */
+/* Оранжевая фигура на фоне*/
 .bg-shape {
   position: absolute;
   top: -500px;
